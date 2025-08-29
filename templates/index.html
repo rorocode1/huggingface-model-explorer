@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🤗 HuggingFace Model Explorer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .model { margin-bottom: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .pagination { margin-top: 20px; }
+        .pagination a { margin: 0 10px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🤗 HuggingFace Model Explorer</h1>
+
+    <!-- Search + page size form -->
+    <form method="get" action="/">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search models...">
+        <label for="limit">Per page:</label>
+        <select name="limit" id="limit">
+            <option value="5" {% if limit == 5 %}selected{% endif %}>5</option>
+            <option value="10" {% if limit == 10 %}selected{% endif %}>10</option>
+            <option value="20" {% if limit == 20 %}selected{% endif %}>20</option>
+            <option value="50" {% if limit == 50 %}selected{% endif %}>50</option>
+        </select>
+        <input type="submit" value="Search">
+    </form>
+
+    <!-- Models list -->
+    {% for model in models %}
+        <div class="model">
+            <h2>{{ model.id }}</h2>
+            <p><strong>Task:</strong> {{ model.pipeline_tag }}</p>
+            <p><strong>Downloads:</strong> {{ model.downloads }}</p>
+            <p><strong>Likes:</strong> {{ model.likes }}</p>
+            <p><strong>Updated:</strong> {{ model.lastModified }}</p>
+        </div>
+    {% endfor %}
+
+    <!-- Pagination -->
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="/?search={{ search }}&limit={{ limit }}&page={{ page - 1 }}">⬅ Previous</a>
+        {% endif %}
+        <a href="/?search={{ search }}&limit={{ limit }}&page={{ page + 1 }}">Next ➡</a>
+    </div>
+</body>
+</html>
